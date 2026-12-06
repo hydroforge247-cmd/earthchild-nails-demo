@@ -335,3 +335,5 @@ html.lampon .s-shadow{fill:rgba(0,0,0,.4)}
 @media (max-width:640px){.s-streak{stroke-width:.5}.s-streak:nth-of-type(4),.s-streak:nth-of-type(8){display:none}.s-gloss{stroke-width:.9}}
 .sw i.bead{position:absolute;width:10px;height:10px;flex:none;border-radius:50%;box-shadow:none;margin:0}
 .sw i.bead::after{display:none}
+/* no TV-static grain (Arne 6 Dec) */
+.loader::before{display:none!important}

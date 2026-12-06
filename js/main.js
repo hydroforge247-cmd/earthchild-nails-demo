@@ -345,7 +345,6 @@ void main(){
   float pool=smoothstep(1.2,0.,length(vec2((uv.x-.5)*asp*.7,uv.y-1.05)));
   vec3 nightc=plum*(.75+.45*dn)+vec3(.30,.27,.45)*pow(dn,6.)*(.10+.25*pool)+vec3(.05,.035,.06)*pool;
   vec3 col=mix(dayc,nightc,night);
-  col+=(h12(gl_FragCoord.xy+fract(t))-.5)*.018;
   gl_FragColor=vec4(col,1.);
 }`;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };

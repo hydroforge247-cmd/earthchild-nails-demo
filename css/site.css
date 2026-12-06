@@ -370,3 +370,5 @@ html.lampon .cloth-img .cn{opacity:1}
 html.lampon .cloth-img .cn,html.lampon .cloth-img .cn2{display:block;opacity:1}
 html.lampon .cloth-img .cd,html.lampon .cloth-img .cd2{display:none}
 .cloth-img .cd2,.cloth-img .cn2{opacity:var(--mix,0)!important}
+/* no TV-static grain (Arne 6 Dec) */
+.loader::before{display:none!important}
