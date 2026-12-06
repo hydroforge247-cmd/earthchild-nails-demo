@@ -406,7 +406,7 @@ const links = $$('.links a');
 const spy = ['#set', '#prices', '#work', '#visit'].map(id => $(id));
 let vh = innerHeight;
 addEventListener('resize', () => { vh = innerHeight; });
-let lastSy = -1;
+let lastSy = -1, clothT = 0;
 const clothImg = $('.cloth-img'); // phones: her cloth as a still picture (rendered from the desktop shader) that drifts slowly as you scroll; no GPU shader
 function frame(now) {
   // reads
@@ -418,7 +418,8 @@ function frame(now) {
   let cur = -1;
   spyTops.forEach((t, i) => { if (t < vh * 0.45) cur = i; });
   links.forEach((a, i) => (i === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-  if (sy !== lastSy) { lastSy = sy; drawStrings(); clothImg.style.transform = `translate3d(0,${(-p * 0.36 * vh).toFixed(1)}px,0)`; }
+  if (sy !== lastSy) { lastSy = sy; drawStrings(); clothImg.style.transform = `translate3d(0,${(-p * 0.36 * vh).toFixed(1)}px,0) scale(${(1.04 + 0.04 * Math.sin(p * 6)).toFixed(4)})`; }
+  if (now - clothT > 40) { clothT = now; clothImg.style.setProperty('--mix', (0.5 + 0.5 * Math.sin(now / 2600 + p * 14)).toFixed(3)); } // the folds shift as you scroll and slowly on their own
   cloth.draw(now, sy);
   requestAnimationFrame(frame);
 }

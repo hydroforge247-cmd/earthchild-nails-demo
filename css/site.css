@@ -363,3 +363,10 @@ html.lampon .s-shadow{fill:rgba(0,0,0,.4)}
 .cloth-img .cn{background-image:url(../photos/cloth-night.jpg);opacity:0;transition:opacity .9s}
 html.lampon .cloth-img .cn{opacity:1}
 @media (min-width:1025px){.cloth-img{display:none}}
+/* R24: a second set of folds blends in and out as you scroll (and slowly on its own), so the cloth flows like the desktop shader; only the current theme's pair is shown */
+.cloth-img .cd2{background-image:url(../photos/cloth-day2.jpg)}
+.cloth-img .cn2{background-image:url(../photos/cloth-night2.jpg);transition:none}
+.cloth-img .cn,.cloth-img .cn2{display:none}
+html.lampon .cloth-img .cn,html.lampon .cloth-img .cn2{display:block;opacity:1}
+html.lampon .cloth-img .cd,html.lampon .cloth-img .cd2{display:none}
+.cloth-img .cd2,.cloth-img .cn2{opacity:var(--mix,0)!important}

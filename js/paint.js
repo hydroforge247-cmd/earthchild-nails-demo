@@ -120,7 +120,7 @@ export async function start({ canvas, stage, shades, state, onPick, hint }) {
   const lite = matchMedia('(max-width: 1024px)').matches; // phones/tablets: plain gloss material, 1.5x
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: lite ? 'default' : 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, lite ? 1.5 : 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, lite ? 2.5 : 1.75)); // phones: render sharper so the nail edges stay smooth (it only draws while something moves)
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
