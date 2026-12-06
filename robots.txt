@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+# preview build: allow crawling at launch
+Sitemap: https://earthchildnails.co.za/sitemap.xml
